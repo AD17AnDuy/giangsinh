@@ -921,13 +921,13 @@
   });
 
   btnApplyName.addEventListener('click', () => {
-    applyRecipientName(inputName.value || 'Quynh Anh');
+    applyRecipientName(inputName.value || 'chị Hường ❤️');
     closeModal();
   });
 
   inputName.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
-      applyRecipientName(inputName.value || 'Quynh Anh');
+      applyRecipientName(inputName.value || 'chị Hường ❤️');
       closeModal();
     } else if (e.key === 'Escape') {
       closeModal();
@@ -935,7 +935,7 @@
   });
 
   btnCopyLink.addEventListener('click', async () => {
-    const clean = (inputName.value || recipientName).trim() || 'Quynh Anh';
+    const clean = (inputName.value || recipientName).trim() || 'chị Hường ❤️';
     const url = new URL(window.location.href);
     url.searchParams.set('to', clean);
     try {
