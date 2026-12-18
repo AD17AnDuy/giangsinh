@@ -82,13 +82,13 @@
   function buildCodeScript(name) {
     return [
       { num: 1, text: `Gửi ${name},`, comment: true, start: 3.8, speed: 28 },
-      { num: 2, text: 'Chúc bạn một mùa Giáng Sinh an lành ✨', start: 5.0, speed: 28 },
+      { num: 2, text: 'Chúc chị một mùa Giáng Sinh an lành ✨', start: 5.0, speed: 28 },
       { num: 3, text: '', start: 6.6, speed: 60 },
       { num: 4, text: 'Mong mọi điều dịu dàng và tốt đẹp nhất', start: 7.0, speed: 28 },
-      { num: 5, text: 'sẽ luôn ở bên bạn trong mùa đông này.', start: 8.8, speed: 28 },
+      { num: 5, text: 'sẽ luôn ở bên chị trong mùa đông này.', start: 8.8, speed: 28 },
       { num: 6, text: '', start: 10.6, speed: 60 },
-      { num: 7, text: 'Merry Christmas ♥', comment: true, start: 11.2, speed: 28 },
-      { num: 8, text: 'Anh yêu chị 💕', start: 12.3, speed: 26 },
+      {num: 8, text: 'Anh yêu chị 💕', start: 11.2, speed: 26},
+      { num: 7, text: 'Merry Christmas ♥', comment: true, start: 12.3, speed: 28 },
     ];
   }
 
