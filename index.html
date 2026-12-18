@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas ✨</title>
+  <meta name="description" content="Thiệp Giáng Sinh 3D tương tác bằng HTML, CSS và JavaScript." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="scene">
+    <!-- Background ambient radial glow -->
+    <div class="ambient-glow" aria-hidden="true"></div>
+
+    <!-- Main 3D Particle Canvas -->
+    <canvas id="christmas-canvas"></canvas>
+
+    <!-- Initial 3D Gift Box (opens when clicked) -->
+    <div id="gift-stage" class="gift-stage">
+      <div id="gift-box" class="gift-box" role="button" tabindex="0" aria-label="Mở hộp quà Giáng Sinh">
+        <div class="gift-shadow"></div>
+        <div class="gift-light-beam"></div>
+        <div class="gift-lid">
+          <div class="gift-bow">
+            <span class="bow-loop left"></span>
+            <span class="bow-loop right"></span>
+            <span class="bow-knot"></span>
+          </div>
+          <div class="lid-top"></div>
+          <div class="lid-front"></div>
+        </div>
+        <div class="gift-base">
+          <div class="ribbon-vertical"></div>
+          <div class="ribbon-horizontal"></div>
+        </div>
+      </div>
+      <p id="gift-hint" class="gift-hint">✨ Chạm vào hộp quà để mở ✨</p>
+    </div>
+
+    <!-- Top-Left Code Overlay (Giáng sinh an lành ❤️) -->
+    <aside class="code-panel" aria-label="Christmas code animation">
+      <div class="code-header">
+        <span class="code-sparkle">✦</span>
+        <span class="code-filename">Giáng sinh an lành ❤️</span>
+      </div>
+      <div id="code-lines" class="code-lines"></div>
+    </aside>
+
+    <!-- Right-Side Greeting Overlay -->
+    <section id="greeting-panel" class="greeting-panel" aria-live="polite">
+      <h1 class="greeting-title">Merry Christmas</h1>
+      <div class="greeting-divider"></div>
+      <p class="greeting-to">To: <span id="recipient-name">Quynh Anh</span></p>
+    </section>
+
+    <!-- Subtle Interactive Controls -->
+    <div class="controls">
+      <button id="btn-music" class="ctrl-btn" type="button" title="Bật / Tắt nhạc Giáng Sinh">
+        <span class="ctrl-icon" id="music-icon">♪</span>
+        <span class="ctrl-label" id="music-label">Bật nhạc</span>
+      </button>
+      <button id="btn-replay" class="ctrl-btn" type="button" title="Xem lại hiệu ứng từ đầu">
+        <span class="ctrl-icon">↻</span>
+        <span class="ctrl-label">Phát lại</span>
+      </button>
+      <button id="btn-customize" class="ctrl-btn" type="button" title="Đổi tên người nhận & lấy link">
+        <span class="ctrl-icon">✎</span>
+        <span class="ctrl-label">Đổi tên</span>
+      </button>
+    </div>
+
+    <!-- Customize Recipient Modal -->
+    <div id="customize-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-card">
+        <h2 id="modal-title" class="modal-title">Tùy chỉnh lời chúc</h2>
+        <p class="modal-desc">Nhập tên người nhận để cá nhân hóa trang web và tạo link chia sẻ.</p>
+        <label class="modal-label" for="input-name">Tên người nhận</label>
+        <input id="input-name" class="modal-input" type="text" maxlength="40" placeholder="Ví dụ: Quynh Anh" />
+        <div class="modal-actions">
+          <button id="btn-cancel-modal" class="modal-btn secondary" type="button">Đóng</button>
+          <button id="btn-copy-link" class="modal-btn secondary" type="button">Sao chép link</button>
+          <button id="btn-apply-name" class="modal-btn primary" type="button">Áp dụng</button>
+        </div>
+        <p id="copy-feedback" class="copy-feedback" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <audio id="bg-music" src="nhac.mp3" loop preload="auto"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
