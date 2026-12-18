@@ -4,8 +4,7 @@
   // =========================================================
   // Configuration & URL Customization (?to=Name)
   // =========================================================
-  const params = new URLSearchParams(window.location.search);
-  let recipientName = (params.get('to') || 'Quynh Anh').trim() || 'Quynh Anh';
+  const recipientName = 'chị Hường ❤️';
 
   const canvas = document.getElementById('christmas-canvas');
   const ctx = canvas.getContext('2d', { alpha: true });
